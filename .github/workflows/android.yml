@@ -1,5 +1,7 @@
 name: Android
 
+# Re-run the Android build when the workflow configuration is updated.
+
 on:
   pull_request:
     paths:
