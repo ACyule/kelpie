@@ -137,18 +137,18 @@ private fun FavouritesTreeContent(
     }
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag("browser.bookmarks.done")) { Text("Done") }
-            Text("Favourites", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("browser.bookmarks.done")) { Text(uiText("Done")) }
+            Text(uiText("Favourites"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             var addMenu by remember { mutableStateOf(false) }
             Box {
                 IconButton(onClick = { addMenu = true }) { Icon(Icons.Default.Add, "Add favourite or folder") }
                 DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
-                    DropdownMenuItem(text = { Text("New Folder") }, onClick = {
+                    DropdownMenuItem(text = { Text(uiText("New Folder")) }, onClick = {
                         addMenu = false
                         editing = Bookmark(title = "New Folder", kind = "folder")
                     })
                     DropdownMenuItem(
-                        text = { Text("Add Current Page") },
+                        text = { Text(uiText("Add Current Page")) },
                         onClick = {
                             addMenu = false
                             BookmarkStore.add(currentTitle, currentUrl)
@@ -159,7 +159,7 @@ private fun FavouritesTreeContent(
             }
         }
         Text(
-            "Top Level",
+            uiText("Top Level"),
             modifier =
                 Modifier
                     .fillMaxWidth()
@@ -169,7 +169,7 @@ private fun FavouritesTreeContent(
                     .testTag("browser.bookmarks.root"),
         )
         LazyColumn(state = list, modifier = Modifier.weight(1f).onGloballyPositioned { listBounds = it.boundsInRoot() }) {
-            if (nodes.isEmpty()) item { Text("No favourites yet. Add a page or create a folder.", modifier = Modifier.padding(16.dp)) }
+            if (nodes.isEmpty()) item { Text(uiText("No favourites yet. Add a page or create a folder."), modifier = Modifier.padding(16.dp)) }
             items(rows, key = { it.first.id }) { (node, depth) ->
                 DisposableEffect(node.id) { onDispose { bounds.remove(node.id) } }
                 var menu by remember { mutableStateOf(false) }
@@ -212,25 +212,25 @@ private fun FavouritesTreeContent(
                     Box {
                         IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreHoriz, "Actions for ${node.title}") }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            DropdownMenuItem(text = { Text("Edit") }, onClick = {
+                            DropdownMenuItem(text = { Text(uiText("Edit")) }, onClick = {
                                 menu = false
                                 editing = node
                             })
-                            DropdownMenuItem(text = { Text("Move…") }, onClick = {
+                            DropdownMenuItem(text = { Text(uiText("Move…")) }, onClick = {
                                 menu = false
                                 moving = node
                             })
                             if (node.isFolder) {
-                                DropdownMenuItem(text = { Text("New Folder Inside") }, onClick = {
+                                DropdownMenuItem(text = { Text(uiText("New Folder Inside")) }, onClick = {
                                     menu = false
                                     editing = Bookmark(title = "New Folder", kind = "folder", parentId = node.id)
                                 })
-                                DropdownMenuItem(text = { Text("Add Current Page Here") }, enabled = canAddPage, onClick = {
+                                DropdownMenuItem(text = { Text(uiText("Add Current Page Here")) }, enabled = canAddPage, onClick = {
                                     menu = false
                                     BookmarkStore.add(currentTitle, currentUrl, node.id)
                                 })
                             }
-                            DropdownMenuItem(text = { Text("Remove") }, onClick = {
+                            DropdownMenuItem(text = { Text(uiText("Remove")) }, onClick = {
                                 menu = false
                                 removing = node
                             })
@@ -265,23 +265,23 @@ private fun FavouritesTreeContent(
             }
         }
         syncError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-        if (syncing) Text("Saving favourites…", style = MaterialTheme.typography.bodySmall)
-        if (canUndo) TextButton(onClick = { scope.launch { runCatching { BookmarkStore.undoLastRemoval() } } }, modifier = Modifier.testTag("browser.bookmarks.undo")) { Text("Undo Remove") }
+        if (syncing) Text(uiText("Saving favourites…"), style = MaterialTheme.typography.bodySmall)
+        if (canUndo) TextButton(onClick = { scope.launch { runCatching { BookmarkStore.undoLastRemoval() } } }, modifier = Modifier.testTag("browser.bookmarks.undo")) { Text(uiText("Undo Remove")) }
     }
     editing?.let { node -> FavouriteEditDialog(node) { editing = null } }
     moving?.let { node -> FavouriteMoveDialog(node, nodes) { moving = null } }
     removing?.let { node ->
         AlertDialog(
             onDismissRequest = { removing = null },
-            title = { Text("Remove this favourite?") },
+            title = { Text(uiText("Remove this favourite?")) },
             text = { Text(if (node.isFolder) "This removes the folder and everything inside it. You can undo it." else "You can undo this removal.") },
             confirmButton = {
                 TextButton(onClick = {
                     removing = null
                     scope.launch { runCatching { BookmarkStore.removeWithUndo(node.id) } }
-                }) { Text("Remove") }
+                }) { Text(uiText("Remove")) }
             },
-            dismissButton = { TextButton(onClick = { removing = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { removing = null }) { Text(uiText("Cancel")) } },
         )
     }
     LaunchedEffect(generation) {

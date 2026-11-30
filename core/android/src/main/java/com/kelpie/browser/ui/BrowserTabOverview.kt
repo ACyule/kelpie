@@ -63,7 +63,7 @@ internal fun BrowserTabOverview(
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(if (tabs.size == 1) "1 Tab" else "${tabs.size} Tabs", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = onDismiss) { Text("Done") }
+            TextButton(onClick = onDismiss) { Text(uiText("Done")) }
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
@@ -76,7 +76,7 @@ internal fun BrowserTabOverview(
                 TabPreview(tab, tab.id == activeId, { onSelect(tab.id) }, { onClose(tab.id) })
             }
         }
-        TextButton(onClick = onAdd, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("+  New tab") }
+        TextButton(onClick = onAdd, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text(uiText("+  New tab")) }
     }
 }
 

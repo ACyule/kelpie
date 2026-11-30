@@ -31,10 +31,10 @@ internal fun DownloadsDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Downloads") },
+        title = { Text(uiText("Downloads")) },
         text = {
             if (downloads.isEmpty()) {
-                Text("No downloads")
+                Text(uiText("No downloads"))
             } else {
                 LazyColumn(modifier = Modifier.heightIn(max = 240.dp)) {
                     items(downloads, key = { it.id }) { item ->
@@ -71,7 +71,7 @@ internal fun DownloadsDialog(onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
-        dismissButton = { TextButton(onClick = BrowserDownloads::clearFinished, enabled = downloads.any { it.finished }) { Text("Clear") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(uiText("Done")) } },
+        dismissButton = { TextButton(onClick = BrowserDownloads::clearFinished, enabled = downloads.any { it.finished }) { Text(uiText("Clear")) } },
     )
 }

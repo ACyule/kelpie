@@ -52,33 +52,33 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 16.dp),
     ) {
-        Text("Kelpie", style = MaterialTheme.typography.headlineMedium)
+        Text(uiText("Kelpie"), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
-        SectionHeader("Nessie")
+        SectionHeader(uiText("Nessie"))
         com.kelpie.browser.connect
             .ConnectControls()
         HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
-        SectionHeader("Device")
-        InfoRow("Name", deviceInfo.name)
-        InfoRow("Model", deviceInfo.model)
-        InfoRow("ID", deviceInfo.id.take(8) + "...")
-        InfoRow("Platform", "Android")
+        SectionHeader(uiText("Device"))
+        InfoRow(uiText("Name"), deviceInfo.name)
+        InfoRow(uiText("Model"), deviceInfo.model)
+        InfoRow(uiText("ID"), deviceInfo.id.take(8) + "...")
+        InfoRow(uiText("Platform"), "Android")
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
-        SectionHeader("Network")
-        InfoRow("IP Address", deviceInfo.ip)
-        InfoRow("Port", deviceInfo.port.toString())
-        InfoRow("HTTP Server", if (isServerRunning) "Running" else "Stopped")
-        InfoRow("mDNS", if (isMDNSAdvertising) "Advertising" else "Off")
-        HelpActionRow("Paired Clients", onClick = onShowPairedClients)
+        SectionHeader(uiText("Network"))
+        InfoRow(uiText("IP Address"), deviceInfo.ip)
+        InfoRow(uiText("Port"), deviceInfo.port.toString())
+        InfoRow(uiText("HTTP Server"), if (isServerRunning) "Running" else "Stopped")
+        InfoRow(uiText("mDNS"), if (isMDNSAdvertising) "Advertising" else "Off")
+        HelpActionRow(uiText("Paired Clients"), onClick = onShowPairedClients)
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
-        SectionHeader("Display")
-        InfoRow("Width", "${deviceInfo.width}px")
-        InfoRow("Height", "${deviceInfo.height}px")
+        SectionHeader(uiText("Display"))
+        InfoRow(uiText("Width"), "${deviceInfo.width}px")
+        InfoRow(uiText("Height"), "${deviceInfo.height}px")
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
@@ -92,28 +92,28 @@ fun SettingsScreen(
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
-        SectionHeader("Help")
-        HelpActionRow("Show Welcome Screen", onClick = onShowWelcome)
-        HelpActionRow("Open Kelpie Website") {
+        SectionHeader(uiText("Help"))
+        HelpActionRow(uiText("Show Welcome Screen"), onClick = onShowWelcome)
+        HelpActionRow(uiText("Open Kelpie Website")) {
             openHelpURL(context, "https://unlikeotherai.github.io/kelpie")
         }
-        HelpActionRow("Open GitHub Repository") {
+        HelpActionRow(uiText("Open GitHub Repository")) {
             openHelpURL(context, "https://github.com/UnlikeOtherAI/kelpie")
         }
-        HelpActionRow("Open UnlikeOtherAI") {
+        HelpActionRow(uiText("Open UnlikeOtherAI")) {
             openHelpURL(context, "https://unlikeotherai.com")
         }
-        HelpActionRow("Privacy Policy") {
+        HelpActionRow(uiText("Privacy Policy")) {
             openHelpURL(context, "https://unlikeotherai.github.io/kelpie/privacy/")
         }
 
         Spacer(Modifier.height(8.dp))
-        SectionHeader("Experimental")
+        SectionHeader(uiText("Experimental"))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text("3D DOM Inspector", style = MaterialTheme.typography.bodyMedium)
+            Text(uiText("3D DOM Inspector"), style = MaterialTheme.typography.bodyMedium)
             Switch(
                 checked = enable3DInspector,
                 onCheckedChange = {
@@ -124,7 +124,7 @@ fun SettingsScreen(
         }
 
         Spacer(Modifier.height(8.dp))
-        InfoRow("Version", deviceInfo.version)
+        InfoRow(uiText("Version"), deviceInfo.version)
         Spacer(Modifier.height(24.dp))
     }
 
@@ -147,12 +147,12 @@ private fun HuggingFaceSection(
     onSetApiKey: () -> Unit,
     onOpenTokensPage: () -> Unit,
 ) {
-    SectionHeader("HuggingFace")
+    SectionHeader(uiText("HuggingFace"))
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text("API Key", style = MaterialTheme.typography.bodyMedium)
+        Text(uiText("API Key"), style = MaterialTheme.typography.bodyMedium)
         Text(
             text = if (hasToken) "Set" else "Not set",
             color =
@@ -164,8 +164,8 @@ private fun HuggingFaceSection(
             style = MaterialTheme.typography.bodyMedium,
         )
     }
-    HelpActionRow("Set API Key", onClick = onSetApiKey)
-    HelpActionRow("Open HuggingFace Tokens Page", onClick = onOpenTokensPage)
+    HelpActionRow(uiText("Set API Key"), onClick = onSetApiKey)
+    HelpActionRow(uiText("Open HuggingFace Tokens Page"), onClick = onOpenTokensPage)
 }
 
 @Composable
@@ -178,12 +178,12 @@ private fun HuggingFaceTokenDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("HuggingFace API Key") },
+        title = { Text(uiText("HuggingFace API Key")) },
         text = {
             TextField(
                 value = tokenInput,
                 onValueChange = { tokenInput = it },
-                label = { Text("API Key") },
+                label = { Text(uiText("API Key")) },
                 visualTransformation = PasswordVisualTransformation(),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -191,12 +191,12 @@ private fun HuggingFaceTokenDialog(
         },
         confirmButton = {
             TextButton(onClick = { onSave(tokenInput.trim()) }) {
-                Text("Save")
+                Text(uiText("Save"))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(uiText("Cancel"))
             }
         },
     )

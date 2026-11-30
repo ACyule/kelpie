@@ -168,7 +168,7 @@ fun BottomBar(
                         TextButton(onClick = {
                             focus.clearFocus()
                             editing = false
-                        }) { Text("Cancel") }
+                        }) { Text(uiText("Cancel")) }
                     } else {
                         if (toolsInToolbar) AccountButton()
                         if (wide &&

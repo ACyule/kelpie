@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'apps/android/**'
+      - 'core/android/**'
       - 'core/native/**'
       - 'core/android/**'
       - '.editorconfig'
@@ -72,3 +73,11 @@ jobs:
 
       - name: Verify 16 KiB ELF and APK ZIP alignment
         run: python3 scripts/testing/check_android_16kb_apk.py apps/android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kelpie-Android-debug-APK
+          path: apps/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

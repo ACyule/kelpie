@@ -30,14 +30,14 @@ fun HistorySheet(
 
     Column(modifier = Modifier.padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("History", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(uiText("History"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             if (entries.isNotEmpty()) {
-                TextButton(onClick = { HistoryStore.clear() }) { Text("Clear") }
+                TextButton(onClick = { HistoryStore.clear() }) { Text(uiText("Clear")) }
             }
         }
         Spacer(Modifier.height(8.dp))
         if (entries.isEmpty()) {
-            Text("No history yet.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(uiText("No history yet."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             LazyColumn {
                 items(entries.reversed(), key = { it.id }) { entry ->
