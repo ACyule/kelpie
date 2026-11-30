@@ -152,5 +152,11 @@ private val chineseLabels = mapOf(
     "From:" to "来源：",
     "No" to "拒绝",
     "Allow computer" to "允许此电脑",
-    "Allow this computer to control Kelpie, even when its IP changes. This stays allowed until you revoke it in Settings." to "允许这台电脑控制 Kelpie，即使它的 IP 地址发生变化也有效。此授权会一直保留，直到你在设置中撤销。"
+    "Allow this computer to control Kelpie, even when its IP changes. This stays allowed until you revoke it in Settings." to "允许这台电脑控制 Kelpie，即使它的 IP 地址发生变化也有效。此授权会一直保留，直到你在设置中撤销。",
+    "Login/register" to "登录/注册",
+    "Nessie is using this tab" to "Nessie 正在使用此标签页",
+    "Sign in again" to "重新登录",
+    "Resume Nessie" to "恢复 Nessie",
+    "Pause Nessie" to "暂停 Nessie",
+    "Stop Nessie" to "停止 Nessie"
 )

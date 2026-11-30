@@ -6,7 +6,6 @@ on:
       - 'apps/android/**'
       - 'core/android/**'
       - 'core/native/**'
-      - 'core/android/**'
       - '.editorconfig'
       - 'packages/shared/**'
       - 'scripts/native/**'

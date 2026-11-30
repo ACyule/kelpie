@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.kelpie.browser.account.UOAAccount
+import com.kelpie.browser.ui.uiText
 
 /** Shared Settings and in-context browsing controls. */
 @Composable
@@ -21,17 +22,17 @@ fun ConnectControls(compact: Boolean = false) {
     val account by UOAAccount.state.collectAsState()
     if (compact && !connection.running && !connection.paused) return
     Row(Modifier.fillMaxWidth().padding(8.dp).testTag("nessie.controls")) {
-        Text(if (connection.running) "Nessie is using this tab" else connection.status, Modifier.weight(1f))
+        Text(if (connection.running) uiText("Nessie is using this tab") else connection.status, Modifier.weight(1f))
         Spacer(Modifier.padding(4.dp))
         if (account.profile != null) {
             if (connection.requiresSignIn) {
-                TextButton(onClick = NessieConnection::renewConsent, modifier = Modifier.testTag("nessie.sign-in")) { Text("Sign in again") }
+                TextButton(onClick = NessieConnection::renewConsent, modifier = Modifier.testTag("nessie.sign-in")) { Text(uiText("Sign in again")) }
             } else {
                 TextButton(onClick = NessieConnection::togglePause, modifier = Modifier.testTag("nessie.pause")) {
-                    Text(if (connection.paused) "Resume Nessie" else "Pause Nessie")
+                    Text(if (connection.paused) uiText("Resume Nessie") else uiText("Pause Nessie"))
                 }
                 if (connection.running) {
-                    TextButton(onClick = NessieConnection::stop, modifier = Modifier.testTag("nessie.stop")) { Text("Stop Nessie") }
+                    TextButton(onClick = NessieConnection::stop, modifier = Modifier.testTag("nessie.stop")) { Text(uiText("Stop Nessie")) }
                 }
             }
         }
