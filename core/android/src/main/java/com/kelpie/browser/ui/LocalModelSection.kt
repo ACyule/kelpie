@@ -66,11 +66,11 @@ internal fun LocalModelSection() {
             }
         }
     Column {
-        Text("On-device model")
+        Text(uiText("On-device model"))
         Text(message)
-        TextButton(enabled = !busy, onClick = { importer.launch(arrayOf("*/*")) }) { Text("Import GGUF model") }
+        TextButton(enabled = !busy, onClick = { importer.launch(arrayOf("*/*")) }) { Text(uiText("Import GGUF model")) }
         path?.takeIf { File(it).isFile }?.let { selected ->
-            TextButton(enabled = !busy, onClick = { load(selected) }) { Text("Use imported model") }
+            TextButton(enabled = !busy, onClick = { load(selected) }) { Text(uiText("Use imported model")) }
         }
         if (AIState.backend == "native") {
             TextButton(enabled = !busy, onClick = {
@@ -82,7 +82,7 @@ internal fun LocalModelSection() {
                     message = "On-device model unloaded"
                     busy = false
                 }
-            }) { Text("Unload on-device model") }
+            }) { Text(uiText("Unload on-device model")) }
         }
         if (loading) TextButton(onClick = { LocalInference.cancel() }) { Text("Cancel") }
     }

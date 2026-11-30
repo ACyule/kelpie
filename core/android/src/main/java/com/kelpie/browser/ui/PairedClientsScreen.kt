@@ -46,7 +46,7 @@ fun PairedClientsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Paired Clients") },
+                title = { Text(uiText("Paired Clients")) },
                 actions = { TextButton(onClick = onBack) { Text("Done") } },
             )
         },
@@ -141,7 +141,7 @@ private fun pairingRow(
             Text(name, style = MaterialTheme.typography.bodyMedium)
             Text(subtitle, style = MaterialTheme.typography.labelSmall)
         }
-        TextButton(onClick = onRevoke) { Text("Revoke") }
+        TextButton(onClick = onRevoke) { Text(uiText("Revoke")) }
     }
 }
 

@@ -74,7 +74,7 @@ fun NetworkInspectorSheet(onDismiss: () -> Unit) {
                     }.toList()
 
             if (filtered.isEmpty()) {
-                Text("No requests captured yet, including the page document.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(uiText("No requests captured yet, including the page document."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
                 LazyColumn {
                     items(filtered.size) { i ->
@@ -198,28 +198,28 @@ private fun NetworkDetailContent(
     onBack: () -> Unit,
 ) {
     Column {
-        TextButton(onClick = onBack) { Text("< Back") }
-        Text("Request #$index", style = MaterialTheme.typography.titleSmall)
+        TextButton(onClick = onBack) { Text(uiText("< Back")) }
+        Text(uiText("Request #$index"), style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(8.dp))
 
-        Text("REQUEST", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+        Text(uiText("REQUEST"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         DetailRow("Method", entry.method)
         DetailRow("URL", entry.url)
         if (!entry.requestBody.isNullOrEmpty()) DetailRow("Body", entry.requestBody)
         if (entry.requestHeaders.isNotEmpty()) {
-            Text("Headers", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
+            Text(uiText("Headers"), style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
             entry.requestHeaders.forEach { (k, v) -> DetailRow(k, v) }
         }
 
         Spacer(Modifier.height(12.dp))
-        Text("RESPONSE", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+        Text(uiText("RESPONSE"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         DetailRow("Status", "${entry.statusCode}")
         DetailRow("Content-Type", entry.contentType)
         DetailRow("Size", "${entry.size} bytes")
         DetailRow("Duration", "${entry.duration} ms")
         if (!entry.responseBody.isNullOrEmpty()) DetailRow("Body", entry.responseBody)
         if (entry.responseHeaders.isNotEmpty()) {
-            Text("Headers", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
+            Text(uiText("Headers"), style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
             entry.responseHeaders.forEach { (k, v) -> DetailRow(k, v) }
         }
     }

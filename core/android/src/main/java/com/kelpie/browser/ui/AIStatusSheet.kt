@@ -50,10 +50,10 @@ internal fun AIStatusSheet(onDismiss: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 16.dp),
     ) {
-        Text("Local AI", style = MaterialTheme.typography.headlineSmall)
+        Text(uiText("Local AI"), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.size(12.dp))
-        AIInfoRow("Backend", backendLabel(AIState.backend))
-        AIInfoRow("Availability", if (ready) "Available" else "Unavailable")
+        AIInfoRow(uiText("Backend"), backendLabel(AIState.backend))
+        AIInfoRow(uiText("Availability"), if (ready) "Available" else "Unavailable")
         val activeModel =
             openAIEndpoint?.let {
                 OpenAIRuntime.service.store
@@ -62,15 +62,15 @@ internal fun AIStatusSheet(onDismiss: () -> Unit) {
             }
                 ?: AIState.activeModel?.let { if (AIState.backend == "native") File(it).name else it }
                 ?: if (AIState.isAvailable) "Platform AI" else "None"
-        AIInfoRow("Active Model", activeModel)
+        AIInfoRow(uiText("Active Model"), activeModel)
         AIInfoRow(
-            "Capabilities",
+            uiText("Capabilities"),
             if (AIState.isAvailable || AIState.activeModel != null || openAIEndpoint != null) "text" else "None",
         )
         AIState.ollamaEndpoint?.let { endpoint ->
-            AIInfoRow("Ollama", endpoint)
+            AIInfoRow(uiText("Ollama"), endpoint)
         }
-        openAIEndpoint?.let { AIInfoRow("Endpoint", it.name) }
+        openAIEndpoint?.let { AIInfoRow(uiText("Endpoint"), it.name) }
         Spacer(Modifier.size(12.dp))
         Text(
             text =

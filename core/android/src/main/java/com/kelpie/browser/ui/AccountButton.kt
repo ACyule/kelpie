@@ -99,7 +99,7 @@ internal fun AccountMenuActions(onDismiss: () -> Unit) {
     val account by UOAAccount.state.collectAsState()
     val syncError by BookmarkStore.syncError.collectAsState()
     if (account.signingIn) {
-        DropdownMenuItem(text = { Text("Cancel login") }, onClick = {
+        DropdownMenuItem(text = { Text(uiText("Cancel login")) }, onClick = {
             onDismiss()
             UOAAccount.signOut()
         })
@@ -107,17 +107,17 @@ internal fun AccountMenuActions(onDismiss: () -> Unit) {
         syncError?.let { error ->
             DropdownMenuItem(text = { Text(error) }, enabled = false, onClick = {})
         }
-        DropdownMenuItem(text = { Text("Refresh favourites") }, onClick = {
+        DropdownMenuItem(text = { Text(uiText("Refresh favourites")) }, onClick = {
             onDismiss()
             BookmarkStore.refreshAccountBookmarks()
         })
-        DropdownMenuItem(text = { Text("Sign out") }, onClick = {
+        DropdownMenuItem(text = { Text(uiText("Sign out")) }, onClick = {
             onDismiss()
             UOAAccount.signOut()
         })
         if (account.profile != null) {
             DropdownMenuItem(
-                text = { Text("Delete account") },
+                text = { Text(uiText("Delete account")) },
                 modifier = Modifier.testTag("browser.account.delete"),
                 onClick = {
                     onDismiss()
@@ -135,7 +135,7 @@ internal fun AccountLoginError() {
         AlertDialog(
             onDismissRequest = UOAAccount::dismissError,
             text = { Text(message) },
-            confirmButton = { TextButton(onClick = UOAAccount::dismissError) { Text("OK") } },
+            confirmButton = { TextButton(onClick = UOAAccount::dismissError) { Text(uiText("OK")) } },
         )
     }
 }

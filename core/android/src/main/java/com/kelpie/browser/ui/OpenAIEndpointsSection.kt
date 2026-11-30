@@ -76,10 +76,10 @@ internal fun OpenAIEndpointsSection() {
     ) = scope.runAction(label, onBusy = { busy = it }, onMessage = { message = it }, block = block)
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("OpenAI-compatible endpoints", style = MaterialTheme.typography.titleMedium)
+        Text(uiText("OpenAI-compatible endpoints"), style = MaterialTheme.typography.titleMedium)
         Text(OPENAI_LOOPBACK_HELP, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (endpoints.isEmpty()) {
-            Text("No endpoints saved.", style = MaterialTheme.typography.bodyMedium)
+            Text(uiText("No endpoints saved."), style = MaterialTheme.typography.bodyMedium)
         }
         endpoints.forEach { endpoint ->
             HorizontalDivider()
@@ -113,7 +113,7 @@ internal fun OpenAIEndpointsSection() {
         }
         busy?.let { Text("$it…", style = MaterialTheme.typography.bodySmall) }
         message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-        TextButton(onClick = { editor = EditorTarget.New }) { Text("Add endpoint") }
+        TextButton(onClick = { editor = EditorTarget.New }) { Text(uiText("Add endpoint")) }
     }
 
     editor?.let { target ->
@@ -134,8 +134,8 @@ internal fun OpenAIEndpointsSection() {
     confirmRemove?.let { endpoint ->
         AlertDialog(
             onDismissRequest = { confirmRemove = null },
-            title = { Text("Remove ${endpoint.name}?") },
-            text = { Text("Its saved API key is deleted too. If it is the active backend, AI is unloaded.") },
+            title = { Text(uiText("Remove ${endpoint.name}?")) },
+            text = { Text(uiText("Its saved API key is deleted too. If it is the active backend, AI is unloaded.")) },
             confirmButton = {
                 TextButton(onClick = {
                     service.remove(endpoint.id)
@@ -163,22 +163,22 @@ private fun EndpointRow(
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(endpoint.name, style = MaterialTheme.typography.bodyLarge)
-            if (isActive) Text("  • In use", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            if (isActive) Text(uiText("  • In use"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
             HealthBadge(state)
         }
         Text(endpoint.baseURL, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (endpoint.loopback) {
-            Text("localhost = this phone", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)
+            Text(uiText("localhost = this phone"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)
         }
-        Text("Model: ${endpoint.model ?: "none selected"}", style = MaterialTheme.typography.bodySmall)
+        Text(uiText("Model: ${endpoint.model ?: ")none selected"}", style = MaterialTheme.typography.bodySmall)
         Row {
-            TextButton(onClick = onRefresh, enabled = !busy) { Text("Refresh models") }
-            TextButton(onClick = onTest, enabled = !busy) { Text("Test") }
-            TextButton(onClick = onUse, enabled = !busy && !isActive) { Text("Use") }
+            TextButton(onClick = onRefresh, enabled = !busy) { Text(uiText("Refresh models")) }
+            TextButton(onClick = onTest, enabled = !busy) { Text(uiText("Test")) }
+            TextButton(onClick = onUse, enabled = !busy && !isActive) { Text(uiText("Use")) }
         }
         Row {
-            TextButton(onClick = onEdit, enabled = !busy) { Text("Edit") }
+            TextButton(onClick = onEdit, enabled = !busy) { Text(uiText("Edit")) }
             TextButton(onClick = onRemove, enabled = !busy) { Text("Remove") }
         }
     }

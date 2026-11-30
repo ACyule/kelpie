@@ -35,8 +35,8 @@ fun FavouriteEditDialog(
     val scope = rememberCoroutineScope()
     AlertDialog(onDismissRequest = dismiss, title = { Text(if (node.isFolder) "Edit Folder" else "Edit Favourite") }, text = {
         Column {
-            OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Name") }, modifier = Modifier.testTag("browser.bookmarks.name"))
-            if (!node.isFolder) OutlinedTextField(value = url, onValueChange = { url = it }, label = { Text("URL") }, modifier = Modifier.testTag("browser.bookmarks.url"))
+            OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text(uiText("Name")) }, modifier = Modifier.testTag("browser.bookmarks.name"))
+            if (!node.isFolder) OutlinedTextField(value = url, onValueChange = { url = it }, label = { Text(uiText("URL")) }, modifier = Modifier.testTag("browser.bookmarks.url"))
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         }
     }, confirmButton = {
@@ -67,7 +67,7 @@ fun FavouriteMoveDialog(
     val error by BookmarkStore.syncError.collectAsState()
     AlertDialog(
         onDismissRequest = dismiss,
-        title = { Text("Move Favourite") },
+        title = { Text(uiText("Move Favourite")) },
         text = {
             Column {
                 FavouriteChoice("Folder", parent, listOf(null to "Top Level") + nodes.filter { it.isFolder && it.id !in excluded }.map { it.id to it.title }) {
@@ -79,7 +79,7 @@ fun FavouriteMoveDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { scope.launch { runCatching { BookmarkStore.mutate(BookmarkMutation.Move(node.id, parent, before))?.await() }.onSuccess { dismiss() } } }) { Text("Move") }
+            TextButton(onClick = { scope.launch { runCatching { BookmarkStore.mutate(BookmarkMutation.Move(node.id, parent, before))?.await() }.onSuccess { dismiss() } } }) { Text(uiText("Move")) }
         },
         dismissButton = { TextButton(onClick = dismiss) { Text("Cancel") } },
     )

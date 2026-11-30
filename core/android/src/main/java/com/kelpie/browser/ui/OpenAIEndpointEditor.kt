@@ -91,12 +91,12 @@ internal fun OpenAIEndpointEditor(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(name, { name = it }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(name, { name = it }, label = { Text(uiText("Name")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(
                     baseURL,
                     { baseURL = it },
-                    label = { Text("Base URL") },
-                    placeholder = { Text("http://192.168.1.20:8080/v1") },
+                    label = { Text(uiText("Base URL")) },
+                    placeholder = { Text(uiText("http://192.168.1.20:8080/v1")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     modifier = Modifier.fillMaxWidth(),
@@ -110,8 +110,8 @@ internal fun OpenAIEndpointEditor(
                 OutlinedTextField(
                     contextWindow,
                     { contextWindow = it.filter(Char::isDigit) },
-                    label = { Text("Context window (tokens)") },
-                    placeholder = { Text("Unknown") },
+                    label = { Text(uiText("Context window (tokens)")) },
+                    placeholder = { Text(uiText("Unknown")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
@@ -137,7 +137,7 @@ private fun ApiKeyField(
         OutlinedTextField(
             value,
             onChange,
-            label = { Text("API key (optional)") },
+            label = { Text(uiText("API key (optional)")) },
             placeholder = { Text(if (showSaved) "Saved — type to replace" else "None") },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
@@ -161,14 +161,14 @@ private fun ModelField(
         OutlinedTextField(
             value,
             onChange,
-            label = { Text("Model ID") },
-            placeholder = { Text("Exactly as the server names it") },
+            label = { Text(uiText("Model ID")) },
+            placeholder = { Text(uiText("Exactly as the server names it")) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
         if (discovered.isNotEmpty()) {
             Box {
-                TextButton(onClick = { expanded = true }) { Text("Pick") }
+                TextButton(onClick = { expanded = true }) { Text(uiText("Pick")) }
                 DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                     discovered.forEach { id ->
                         DropdownMenuItem(text = { Text(id) }, onClick = {

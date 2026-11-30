@@ -37,22 +37,22 @@ fun PairingDialog(coordinator: PairApprovalCoordinator) {
     AlertDialog(
         onDismissRequest = { coordinator.deny(current.requestId) },
         properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = false),
-        title = { Text("Allow this computer to control Kelpie?") },
+        title = { Text(uiText("Allow this computer to control Kelpie?")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Name (self-reported):", style = MaterialTheme.typography.labelSmall)
+                Text(uiText("Name (self-reported):"), style = MaterialTheme.typography.labelSmall)
                 Text(current.clientName.ifEmpty { "(no name)" }, style = MaterialTheme.typography.bodyMedium)
 
                 Spacer(Modifier.height(4.dp))
 
-                Text("From:", style = MaterialTheme.typography.labelSmall)
+                Text(uiText("From:"), style = MaterialTheme.typography.labelSmall)
                 Text(current.sourceAddress, style = MaterialTheme.typography.bodyMedium)
-                Text("Computer key: ${current.publicKey}", style = MaterialTheme.typography.bodySmall)
+                Text(uiText("Computer key: ${current.publicKey}"), style = MaterialTheme.typography.bodySmall)
 
                 Spacer(Modifier.height(8.dp))
 
                 Text(
-                    "Allow this computer to control Kelpie, even when its IP changes. This stays allowed until you revoke it in Settings.",
+                    uiText("Allow this computer to control Kelpie, even when its IP changes. This stays allowed until you revoke it in Settings."),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 approvalError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -65,7 +65,7 @@ fun PairingDialog(coordinator: PairApprovalCoordinator) {
                 onClick = { coordinator.deny(current.requestId) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("No")
+                Text(uiText("No"))
             }
         },
         dismissButton = {
@@ -75,7 +75,7 @@ fun PairingDialog(coordinator: PairApprovalCoordinator) {
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFEF6C00)),
                 ) {
-                    Text("Allow computer")
+                    Text(uiText("Allow computer"))
                 }
             }
         },
